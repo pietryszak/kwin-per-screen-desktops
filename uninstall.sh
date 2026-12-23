@@ -7,7 +7,7 @@ here=$(dirname "$(readlink -f "$0")")
 
 "$here/pager.sh" remove || true
 kwriteconfig6 --file kwinrc --group Plugins --key "${id}Enabled" false
-qdbus6 org.kde.KWin /KWin reconfigure
+gdbus call --session --dest org.kde.KWin --object-path /KWin --method org.kde.KWin.reconfigure >/dev/null
 sleep 1
 if [ -d "$HOME/.local/share/kwin/scripts/$id" ]; then
     kpackagetool6 --type=KWin/Script --remove "$id" >/dev/null

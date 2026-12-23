@@ -6,7 +6,7 @@ set -euo pipefail
 id=per-screen-desktops
 here=$(dirname "$(readlink -f "$0")")
 
-for tool in kpackagetool6 qdbus6 kwriteconfig6 kreadconfig6 kscreen-doctor kwin_wayland python3; do
+for tool in kpackagetool6 gdbus kwriteconfig6 kreadconfig6 kscreen-doctor kwin_wayland python3; do
     command -v "$tool" >/dev/null || { echo "Missing: $tool"; exit 1; }
 done
 if [ "${XDG_SESSION_TYPE:-}" != wayland ]; then
@@ -44,13 +44,13 @@ python3 "$here/shortcuts.py" free
 if [ -d "$HOME/.local/share/kwin/scripts/$id" ]; then
     kpackagetool6 --type=KWin/Script --upgrade "$here/package" >/dev/null
     kwriteconfig6 --file kwinrc --group Plugins --key "${id}Enabled" false
-    qdbus6 org.kde.KWin /KWin reconfigure
+    gdbus call --session --dest org.kde.KWin --object-path /KWin --method org.kde.KWin.reconfigure >/dev/null
     sleep 1
 else
     kpackagetool6 --type=KWin/Script --install "$here/package" >/dev/null
 fi
 kwriteconfig6 --file kwinrc --group Plugins --key "${id}Enabled" true
-qdbus6 org.kde.KWin /KWin reconfigure
+gdbus call --session --dest org.kde.KWin --object-path /KWin --method org.kde.KWin.reconfigure >/dev/null
 sleep 2
 
 # 5. Make sure every action of the script has its key.
