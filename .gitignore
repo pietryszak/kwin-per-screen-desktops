@@ -1,2 +1,43 @@
+# Private copies of the owner's KDE settings made by the install scripts - never publish
 backup/
+*.before-*
+kwinrc*
+kglobalshortcutsrc*
+plasma-org.kde.plasma.desktop-appletsrc*
+
+# Secrets and local environment
+.env
+.env.*
+*.pem
+*.key
+*.token
+
+# Python
 __pycache__/
+*.py[cod]
+
+# Packaged builds
+*.kwinscript
+*.plasmoid
+*.tar.gz
+*.tar.xz
+*.zip
+
+# Editors, desktop and OS leftovers
+.directory
+*~
+*.swp
+*.kate-swp
+*.orig
+*.rej
+*.bak
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Screenshots and scratch files
+*.png
+*.jpg
+tmp/
