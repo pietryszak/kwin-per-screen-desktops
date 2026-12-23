@@ -80,6 +80,11 @@ function isOn(window, desktop) {
     return false;
 }
 
+// Helpers such as xwaylandvideobridge keep a fully transparent window open all the time.
+function invisible(window) {
+    return window.opacity === 0;
+}
+
 function inUse(desktop) {
     for (const output of workspace.screens) {
         const current = workspace.currentDesktopForScreen(output);
@@ -88,7 +93,7 @@ function inUse(desktop) {
         }
     }
     for (const window of workspace.windowList()) {
-        if (!window.deleted && isOn(window, desktop)) {
+        if (!window.deleted && !invisible(window) && isOn(window, desktop)) {
             return true;
         }
     }
@@ -148,7 +153,7 @@ function activate(output, desktop) {
     const order = workspace.stackingOrder;
     for (let i = order.length - 1; i >= 0; i--) {
         const window = order[i];
-        if (window.deleted || window.minimized || !window.wantsInput || window.output !== output) {
+        if (window.deleted || window.minimized || invisible(window) || !window.wantsInput || window.output !== output) {
             continue;
         }
         if (!window.normalWindow && !window.dialog) {

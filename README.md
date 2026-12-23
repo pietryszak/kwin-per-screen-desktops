@@ -10,12 +10,14 @@ pointer or the focus is.
 
 - **KDE Plasma 6.7 or newer** in a **Wayland** session. Switching desktops independently
   for each screen first appeared in Plasma 6.7; the script builds on it.
-- For example **Kubuntu 26.10**, or any other system that ships Plasma 6.7 or newer.
+- For example **Kubuntu 26.10** or **Fedora 45 KDE**, or any other system that ships Plasma
+  6.7 or newer.
 - **Kubuntu 26.04 LTS is not enough**: it ships Plasma 6.6, and neither its updates nor the
   Kubuntu backports PPA have a newer one (checked in December 2026). `install.sh` stops
   there with "KWin ... is too old".
 
-Tested on Kubuntu 26.10 with Plasma 6.7.5.
+Tested on Kubuntu 26.10 with Plasma 6.7.5 (several screens) and on Fedora 45 KDE with Plasma
+6.8.4 (two screens).
 
 ## Shortcuts
 
