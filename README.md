@@ -4,7 +4,20 @@
 > (Claude by Anthropic) at the request of the owner.
 
 Every screen gets its own desktops 1-10, switched from the keyboard no matter where the
-pointer or the focus is. Needs Plasma 6.7 or newer on Wayland.
+pointer or the focus is.
+
+## Requirements
+
+- **KDE Plasma 6.7 or newer** in a **Wayland** session. Switching desktops independently
+  for each screen first appeared in Plasma 6.7; the script builds on it.
+- For example **Kubuntu 26.10**, or any other system that ships Plasma 6.7 or newer.
+- **Kubuntu 26.04 LTS is not enough**: it ships Plasma 6.6, and neither its updates nor the
+  Kubuntu backports PPA have a newer one (checked in December 2026). `install.sh` stops
+  there with "KWin ... is too old".
+
+Tested on Kubuntu 26.10 with Plasma 6.7.5.
+
+## Shortcuts
 
 | Shortcut                     | Action                                          |
 |------------------------------|-------------------------------------------------|
